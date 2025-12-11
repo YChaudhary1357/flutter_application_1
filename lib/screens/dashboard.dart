@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_application_1/main.dart' show LandingPage;
+
 // Note: Assuming these files exist in the expected paths for navigation
 import 'package:flutter_application_1/screens/nutrition/nutrition.dart';
 import 'package:flutter_application_1/screens/workouts.dart';
@@ -80,20 +82,39 @@ class DashboardPage extends StatelessWidget {
             // --- Navigation Panel (Scrollable Chips) ---
             Padding(
               padding: const EdgeInsets.symmetric(vertical: 8.0),
+              child: Row(
+                children:[
+                  Expanded(
               child: SingleChildScrollView(
                 scrollDirection: Axis.horizontal,
                 child: Row(
-                  children: [
-                    // Dashboard (Current page, marked active)
-                    _NavButton(text: 'Dashboard', isCurrent: true, onPressed: () => {}),
-                    // Navigation to other main feature pages
-                    _NavButton(text: 'Workouts', onPressed: () => goToPage(const WorkoutPage())),
-                    _NavButton(text: 'Diet Plans', onPressed: () => goToPage(const DietPage())),
-                    _NavButton(text: 'AI Coach', onPressed: () => goToPage(const ChatPage())),
-                    _NavButton(text: 'Nutrition', onPressed: () => goToPage(const NutritionPage())),
-                  ],
-                ),
-              ),
+                          children: [
+                            _NavButton(text: 'Nutrition', onPressed: (){
+                              // print('NAvigating to Nutrition');
+                              Navigator.push(context,MaterialPageRoute(builder: (context)=>const NutritionPage()));
+                            }),
+                            _NavButton(text: 'AI Coach',onPressed: () {
+                              Navigator.push(context,MaterialPageRoute(builder: (context)=>const ChatPage()));
+                            }),
+                            _NavButton(text: 'Workouts',onPressed: (){
+                              Navigator.push(context,MaterialPageRoute(builder: (context)=>const WorkoutPage()));
+                            }),
+                            _NavButton(text: 'Diet Plans', onPressed: (){
+                              Navigator.push(context,MaterialPageRoute(builder: (context)=>const DietPage()));
+                            }),
+                            _NavButton(text: 'Dashboard', onPressed: (){
+                              Navigator.push(context,MaterialPageRoute(builder: (context)=>const DashboardPage()));
+                            }),
+                          ],
+                        ),
+                      ),
+                      ),
+                      
+                      //  _NavButton(text: 'Logout', onPressed: () {
+                      //            Navigator.push(context,MaterialPageRoute(builder: (context)=> LandingPage()));
+                      //       }),
+                          ],
+                      ),
             ),
             const SizedBox(height: 20),
 
