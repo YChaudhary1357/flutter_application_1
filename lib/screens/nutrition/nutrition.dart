@@ -1,7 +1,110 @@
 import 'package:flutter/material.dart';
 
-class NutritionPage extends StatelessWidget {
+class NutritionPage extends StatefulWidget {
   const NutritionPage({super.key});
+
+  @override
+  State<NutritionPage> createState() => _NutritionPageState();
+}
+
+
+  
+  class _NutritionPageState extends State<NutritionPage> {
+  double waterIntake = 0.0; // in Liters
+
+  void uploadMealImage(String mealName) {
+    showModalBottomSheet(
+      context: context,
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
+      ),
+      builder: (context) {
+        return Padding(
+          padding: const EdgeInsets.all(16),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Text(
+                "Upload food image for $mealName",
+                style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
+              ),
+              SizedBox(height: 16),
+
+              ListTile(
+                leading: Icon(Icons.camera_alt),
+                title: Text("Take photo"),
+                onTap: () {
+                  // TODO: Camera logic
+                  Navigator.pop(context);
+                },
+              ),
+
+              ListTile(
+                leading: Icon(Icons.photo_library),
+                title: Text("Choose from gallery"),
+                onTap: () {
+                  // TODO: Gallery logic
+                  Navigator.pop(context);
+                },
+              ),
+            ],
+          ),
+        );
+      },
+    );
+  }
+
+  void logWater() {
+    showModalBottomSheet(
+      context: context,
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
+      ),
+      builder: (context) {
+        TextEditingController waterController = TextEditingController();
+
+        return Padding(
+          padding: const EdgeInsets.all(18),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Text("Log Water Intake",
+                  style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold)),
+
+              SizedBox(height: 15),
+
+              TextField(
+                controller: waterController,
+                keyboardType: TextInputType.number,
+                decoration: InputDecoration(
+                  labelText: "Enter amount (ml)",
+                  border: OutlineInputBorder(),
+                ),
+              ),
+
+              SizedBox(height: 15),
+
+              ElevatedButton(
+                onPressed: () {
+                  final ml = double.tryParse(waterController.text) ?? 0;
+
+                  setState(() {
+                    waterIntake += ml / 1000; // convert ml → liters
+                  });
+
+                  Navigator.pop(context);
+                },
+                style: ElevatedButton.styleFrom(
+                  backgroundColor: Color.fromARGB(255, 21, 198, 88),
+                ),
+                child: Text("Add"),
+              ),
+            ],
+          ),
+        );
+      },
+    );
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -97,12 +200,24 @@ class NutritionPage extends StatelessWidget {
                                   style: TextStyle(fontSize: 13, color: Colors.green[700])),
                             ],
                           ),
-                          trailing: IconButton(
-                            icon: Icon(Icons.edit, color: Colors.grey),
-                            onPressed: () {
-                              // Implement meal edit
-                            },
-                          ),
+                          trailing: Row(
+  mainAxisSize: MainAxisSize.min,
+  children: [
+    IconButton(
+      icon: Icon(Icons.edit, color: Colors.grey),
+      onPressed: () {
+        // Implement meal edit
+      },
+    ),
+    IconButton(
+      icon: Icon(Icons.camera_alt, color: Colors.green),
+      onPressed: () {
+        uploadMealImage(meal["name"].toString());
+      },
+    ),
+  ],
+),
+
                         ),
                       )),
                 ],
@@ -123,27 +238,29 @@ class NutritionPage extends StatelessWidget {
               SizedBox(height: 18),
               // Water Intake
               Card(
-                elevation: 2,
-                margin: EdgeInsets.symmetric(vertical: 6),
-                child: Padding(
-                  padding: const EdgeInsets.all(14),
-                  child: Row(
-                    children: [
-                      Icon(Icons.local_drink, color: Colors.blue[400], size: 28),
-                      SizedBox(width: 10),
-                      Text("Tap here to log your water intake",
-                          style: TextStyle(fontSize: 15, color: Colors.grey)),
-                      Spacer(),
-                      TextButton(
-                        onPressed: () {
-                          // Implement log water
-                        },
-                        child: Text("Log Water"),
-                      ),
-                    ],
-                  ),
-                ),
-              ),
+  elevation: 2,
+  margin: EdgeInsets.symmetric(vertical: 6),
+  child: Padding(
+    padding: const EdgeInsets.all(14),
+    child: Row(
+      children: [
+        Icon(Icons.local_drink, color: Colors.blue[400], size: 28),
+        SizedBox(width: 10),
+        Text(
+          "Water Intake: ${waterIntake.toStringAsFixed(1)} L",
+          style: TextStyle(fontSize: 15, fontWeight: FontWeight.bold),
+        ),
+        Spacer(),
+        TextButton(
+          onPressed: logWater,
+          child: Text("Log Water"),
+        ),
+      ],
+    ),
+  ),
+),
+
+
             ],
           ),
         ),
